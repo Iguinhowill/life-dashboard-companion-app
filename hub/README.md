@@ -1,6 +1,6 @@
 # Hub Saúde
 
-Fork do [Life Dashboard Companion](https://github.com/owen282000/life-dashboard-companion-app) (licença MIT, de Owen Vogelaar) usado pelo [hub pessoal](https://github.com/Iguinhowill/hub-pessoal). Ele lê do Health Connect o sono, os passos e a FC em repouso do Galaxy Watch e manda para o webhook do hub.
+Fork do [Life Dashboard Companion](https://github.com/owen282000/life-dashboard-companion-app) (licença MIT, de Owen Vogelaar) usado pelo [hub pessoal](https://github.com/Iguinhowill/hub-pessoal). Ele lê do Health Connect o sono, os passos, a FC (em repouso e em blocos de 5 min) e os treinos do Galaxy Watch, e o tempo de tela do celular, e manda tudo para o webhook do hub.
 
 O app é o mesmo do original. A variante `hub` só **tira** coisas, e tira pelo manifesto. Assim o Android garante o limite, independentemente do código que venha do original.
 
@@ -8,8 +8,9 @@ O app é o mesmo do original. A variante `hub` só **tira** coisas, e tira pelo 
 
 | | Original | Hub Saúde |
 |---|---|---|
-| Health Connect | leitura de 33 tipos e gravação de 7 | leitura de sono, passos e FC em repouso, em segundo plano e com histórico |
-| Câmera e tempo de tela | pede | não pede |
+| Health Connect | leitura de 33 tipos e gravação de 7 | leitura de sono, passos, FC em repouso, FC e exercício, em segundo plano e com histórico |
+| Tempo de tela | pede | pede (acesso ao uso) |
+| Câmera | pede | não pede |
 | Links de pareamento (`lifedashboard://pair` e owen282000.github.io) | abrem o app | não abrem por link |
 | Application id | `com.owen282000.lifedashboard` | `com.owen282000.lifedashboard.hub` |
 | Nome no celular | Life Dashboard | Hub Saúde |
@@ -52,7 +53,7 @@ A chave fica longe do código que ainda não foi revisado:
    2. Nos Galaxy com o Bloqueador automático ligado (*Configurações › Segurança e privacidade*), desligue-o durante a instalação e religue depois.
    3. Confira se o SHA-256 das notas da release bate, se quiser.
 4. **Configuração:** siga `docs/saude.md` do hub (endereço do webhook, segredo HMAC e agenda).
-   - **Tipos de dados:** no assistente inicial, escolha **Decidir depois**. O Conexão Saúde oferece só sono, passos e FC em repouso, e o que você permitir vira a seleção. Os presets *O essencial* e *Todos* ligam tipos que esta variante não pode ler, e o botão de permitir ficaria pendente para sempre.
+   - **Tipos de dados:** no assistente inicial, escolha **Decidir depois**. O Conexão Saúde oferece só sono, passos, FC em repouso, FC e exercício, e o que você permitir vira a seleção. Em *Resolução dos dados*, deixe a FC em 5 min: o hub ignora a FC amostra por amostra. Os presets *O essencial* e *Todos* ligam tipos que esta variante não pode ler, e o botão de permitir ficaria pendente para sempre.
    - **Pareamento:** recuse qualquer diálogo que aparecer, porque o destino do hub é cadastrado à mão.
 
 ## Atualizar a partir do original

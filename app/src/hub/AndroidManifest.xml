@@ -7,15 +7,15 @@
     original. O script hub/conferir-permissoes.sh compara o APK pronto com hub/permissoes.txt e
     falha o build se aparecer qualquer permissão nova, inclusive uma que o original acrescente.
 
-    Ficam: sono, passos, FC em repouso, leitura em segundo plano e histórico (até 30 dias antes
-    da primeira autorização sem ela), internet, notificações e o pedido de sair da economia de
-    bateria.
+    Ficam: sono, passos, FC em repouso, FC (em blocos de 5 min, para o hub calcular a FC em
+    repouso da noite), exercício, tempo de tela (acesso ao uso dos apps), leitura em segundo plano
+    e histórico (até 30 dias antes da primeira autorização sem ela), internet, notificações e o
+    pedido de sair da economia de bateria.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Health Connect: os outros tipos de leitura e toda a gravação (o "Receive" do Home Assistant). -->
-    <uses-permission android:name="android.permission.health.READ_HEART_RATE" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_SPEED" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_DISTANCE" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" tools:node="remove" />
@@ -27,7 +27,6 @@
     <uses-permission android:name="android.permission.health.READ_OXYGEN_SATURATION" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_BODY_TEMPERATURE" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_RESPIRATORY_RATE" tools:node="remove" />
-    <uses-permission android:name="android.permission.health.READ_EXERCISE" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_HYDRATION" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_NUTRITION" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_MINDFULNESS" tools:node="remove" />
@@ -53,10 +52,7 @@
     <uses-permission android:name="android.permission.health.WRITE_BODY_WATER_MASS" tools:node="remove" />
     <uses-permission android:name="android.permission.health.WRITE_BLOOD_PRESSURE" tools:node="remove" />
 
-    <!-- Tempo de tela e câmera (a câmera só serve para ler o QR de pareamento do Home Assistant). -->
-    <uses-permission
-        android:name="android.permission.PACKAGE_USAGE_STATS"
-        tools:node="remove" />
+    <!-- Câmera: só serve para ler o QR de pareamento do Home Assistant. -->
     <uses-permission
         android:name="android.permission.CAMERA"
         tools:node="remove" />
