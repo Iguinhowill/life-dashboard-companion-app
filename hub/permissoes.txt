@@ -6,12 +6,16 @@
 android.permission.health.READ_SLEEP
 android.permission.health.READ_STEPS
 android.permission.health.READ_RESTING_HEART_RATE
+# FC em blocos de 5 min (o hub calcula a FC em repouso da noite) e treinos.
+android.permission.health.READ_HEART_RATE
+android.permission.health.READ_EXERCISE
 # Ler com o app fechado (envios agendados) e além dos 30 dias antes da primeira autorização.
 android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND
 android.permission.health.READ_HEALTH_DATA_HISTORY
 
-# Do próprio app.
+# Do próprio app. PACKAGE_USAGE_STATS é o tempo de tela: o Android só libera em Acesso ao uso.
 android.permission.INTERNET
+android.permission.PACKAGE_USAGE_STATS
 android.permission.POST_NOTIFICATIONS
 android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
 
