@@ -1,6 +1,6 @@
 # Hub Saúde
 
-Fork do [Life Dashboard Companion](https://github.com/owen282000/life-dashboard-companion-app) (licença MIT, de Owen Vogelaar) usado pelo [hub pessoal](https://github.com/Iguinhowill/hub-pessoal). Ele lê do Health Connect o sono, os passos, a FC (em repouso e em blocos de 5 min) e os treinos do Galaxy Watch, e o tempo de tela do celular, e manda tudo para o webhook do hub.
+Fork do [Life Dashboard Companion](https://github.com/owen282000/life-dashboard-companion-app) (licença MIT, de Owen Vogelaar) usado pelo [hub pessoal](https://github.com/Iguinhowill/hub-pessoal). Ele lê do Health Connect o sono, a atividade (passos, distância, calorias, velocidade, treinos, VO2 máx.), a FC (em repouso e em blocos), os sinais da noite (VFC, SpO2, respiração, temperatura da pele) e o corpo (peso, composição, taxa basal, pressão) do Galaxy Watch, e o tempo de tela do celular, e manda tudo para o webhook do hub.
 
 O app é o mesmo do original. A variante `hub` só **tira** coisas, e tira pelo manifesto. Assim o Android garante o limite, independentemente do código que venha do original.
 
@@ -8,7 +8,7 @@ O app é o mesmo do original. A variante `hub` só **tira** coisas, e tira pelo 
 
 | | Original | Hub Saúde |
 |---|---|---|
-| Health Connect | leitura de 33 tipos e gravação de 7 | leitura de sono, passos, FC em repouso, FC e exercício, em segundo plano e com histórico |
+| Health Connect | leitura de 33 tipos e gravação de 7 | leitura de 23 tipos (sono, atividade, sinais vitais e corpo; sem ciclo menstrual, glicose, hidratação, nutrição e mindfulness), em segundo plano e com histórico; nenhuma gravação |
 | Tempo de tela | pede | pede (acesso ao uso) |
 | Câmera | pede | não pede |
 | Links de pareamento (`lifedashboard://pair` e owen282000.github.io) | abrem o app | não abrem por link |
@@ -53,7 +53,7 @@ A chave fica longe do código que ainda não foi revisado:
    2. Nos Galaxy com o Bloqueador automático ligado (*Configurações › Segurança e privacidade*), desligue-o durante a instalação e religue depois.
    3. Confira se o SHA-256 das notas da release bate, se quiser.
 4. **Configuração:** siga `docs/saude.md` do hub (endereço do webhook, segredo HMAC e agenda).
-   - **Tipos de dados:** no assistente inicial, escolha **Decidir depois**. O Conexão Saúde oferece só sono, passos, FC em repouso, FC e exercício, e o que você permitir vira a seleção. Em *Resolução dos dados*, deixe a FC em 5 min: o hub ignora a FC amostra por amostra. Os presets *O essencial* e *Todos* ligam tipos que esta variante não pode ler, e o botão de permitir ficaria pendente para sempre.
+   - **Tipos de dados:** no assistente inicial, escolha **Decidir depois**. O Conexão Saúde oferece só os tipos desta variante; permita todos, e o que você permitir vira a seleção. Em *Resolução dos dados*, deixe a FC e a velocidade em 1 min: o hub ignora a FC amostra por amostra. Os outros tipos podem ficar em *cada registro*. Os presets *O essencial* e *Todos* ligam tipos que esta variante não pode ler, e o botão de permitir ficaria pendente para sempre.
    - **Pareamento:** recuse qualquer diálogo que aparecer, porque o destino do hub é cadastrado à mão.
 
 ## Atualizar a partir do original
